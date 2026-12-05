@@ -1,113 +1,65 @@
-### Get home page
-GET http://localhost:3000/
-### Get home page
-GET http://localhost:3000/books/view
+@baseUrl = http://localhost:3443
+@studentId = 2026-43152
 
-### Get about page
-GET http://localhost:3000/about
-
-### Get contact page
-GET http://localhost:3000/contact
-
-### Get all authors
-GET http://localhost:3000/authors
-Authorization: Bearer 12345
-x-user-role: Faculty
-
-### Get author by id
-GET http://localhost:3000/authors/1
-Authorization: Bearer 12345
-x-user-role: Faculty
-
-### Get all books
-GET http://localhost:3000/books
-
-### Get book by id
-GET http://localhost:3000/books/1
-
-### Add book
-POST http://localhost:3000/books
+### 1 Create a student (use an unused student ID and email)
+POST {{baseUrl}}/students
 Content-Type: application/json
 
 {
-  "id": 1,
-  "title": "The Hobbit",
-  "author": "Raymund Valerio",
-  "category": "Fantasy",
-  "publicationYear": 1930,
-  "available": true
+  "studentId": "2026-98214",
+  "name": "Juan Dela Cruz",
+  "email": "worksheet4.student@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
 }
 
-### Update book by id in URL
-PUT http://localhost:3000/books/1
+### 2 Read all students
+GET {{baseUrl}}/students
+
+### Display students with EJS
+GET {{baseUrl}}/students/view
+
+### 3 Read one student (set @studentId to the _id returned above)
+GET {{baseUrl}}/students/{{studentId}}
+
+### 4 Update the student
+PUT {{baseUrl}}/students/{{studentId}}
 Content-Type: application/json
 
 {
-  "title": "The Lord of the Rings",
-  "author": "Angelito Biandilla",
-  "category": "Fantasy",
-  "publicationYear": 1998,
-  "available": true
+  "studentId": "2026-98214",
+  "name": "Juan Dela Cruz Updated",
+  "email": "worksheet4.student.updated@example.com",
+  "course": "BSIT",
+  "year": 2,
+  "section": "B",
+  "contactNumber": "09987654321"
 }
 
-### Add second book
-POST http://localhost:3000/books
+### Invalid request body
+POST {{baseUrl}}/students
 Content-Type: application/json
 
 {
-  "id": 2,
-  "title": "The Legend of Hotdogs",
-  "author": "Angelito Biandilla",
-  "category": "Fantasy",
-  "publicationYear": 1999,
-  "available": true
+  "studentId": "invalid",
+  "name": "",
+  "email": "not-an-email",
+  "course": "",
+  "year": 10,
+  "section": "",
+  "contactNumber": "123"
 }
 
-### Update second book
-PUT http://localhost:3000/books/2
-Content-Type: application/json
+### Invalid ID format
+GET {{baseUrl}}/students/not-a-valid-id
 
-{
-  "title": "Hunchies",
-  "author": "Angelito Biandilla",
-  "category": "Fantasy",
-  "publicationYear": 1999,
-  "available": true
-}
+### Delete the created record
+DELETE {{baseUrl}}/students/{{studentId}}
 
-### Add third book
-POST http://localhost:3000/books
-Content-Type: application/json
+### Confirm the record no longer exists
+GET {{baseUrl}}/students/{{studentId}}
 
-{
-  "id": 3,
-  "title": "The Bible",
-  "author": "Isaiah",
-  "category": "Religion",
-  "publicationYear": 200,
-  "available": true
-}
-
-### Update third book
-PUT http://localhost:3000/books/3
-Content-Type: application/json
-
-{
-  "title": "Avatar",
-  "author": "James Cameron",
-  "category": "Religion",
-  "publicationYear": 200,
-  "available": true
-}
-
-### Delete book 1
-DELETE http://localhost:3000/books/1
-
-### Delete book 2
-DELETE http://localhost:3000/books/2
-
-### Delete book 3
-DELETE http://localhost:3000/books/3
-
-### Test error for middleware
-GET http://localhost:3000/test-error
+### Delete the same ID again
+DELETE {{baseUrl}}/students/{{studentId}}

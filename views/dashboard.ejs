@@ -9,17 +9,19 @@
   <%- include('partials/header') %>
 <main>
 
-  <h1>Welcome, <%= student.name %></h1>
-  <p>Course: <%= student.course %></p>
-  <p>Year Level: <%= student.year %></p>
-  <br>
-  <p>Total Books: <%= totalBooks %></p>
-  <p>Total Authors: <%= totalAuthors %></p>
-
-  <% if (totalBooks > 0) { %>
-    <p>System Status: Active (Books are available in the catalog).</p>
+  <h1>Student Dashboard</h1>
+  <p>Total students: <%= totalStudents %></p>
+  <% if (student) { %>
+    <h2>Most recently added student</h2>
+    <p>Student ID: <%= student.studentId || 'Not provided' %></p>
+    <p>Name: <%= student.name %></p>
+    <p>Email: <%= student.email %></p>
+    <p>Course: <%= student.course %></p>
+    <p>Year Level: <%= student.year %></p>
+    <p>Section: <%= student.section || 'Not provided' %></p>
+    <p>Contact Number: <%= student.contactNumber || 'Not provided' %></p>
   <% } else { %>
-    <p>System Status: Empty (No books registered yet).</p>
+    <p>No student records found.</p>
   <% } %>
   </main>
 

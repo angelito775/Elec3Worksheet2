@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students</title>
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Students</h1>
+
+    <% if (students.length === 0) { %>
+      <p>No student records found.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr><th>Student ID</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th><th>Section</th><th>Contact Number</th></tr>
+        </thead>
+        <tbody>
+          <% students.forEach(student => { %>
+            <tr>
+              <td><%= student.studentId || 'Not provided' %></td>
+              <td><%= student.name %></td>
+              <td><%= student.email %></td>
+              <td><%= student.course %></td>
+              <td><%= student.year %></td>
+              <td><%= student.section || 'Not provided' %></td>
+              <td><%= student.contactNumber || 'Not provided' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
