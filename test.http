@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3443
-@studentId = 2026-43152
+@studentId = 6b14e5aa1b089270f0e03630
 
 ### 1 Create a student (use an unused student ID and email)
 POST {{baseUrl}}/students
@@ -50,6 +50,76 @@ Content-Type: application/json
   "year": 10,
   "section": "",
   "contactNumber": "123"
+}
+
+### Final challenge: missing studentId (expected 400)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "Missing Student ID Test",
+  "email": "challenge.missing-id@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456780"
+}
+
+### Final challenge: duplicate studentId (expected 409)
+### Run the Create request above first; this reuses its studentId with a different email.
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-98216",
+  "name": "Duplicate Student ID Test",
+  "email": "challenge.duplicate-id@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456780"
+}
+
+### Final challenge: invalid email (expected 400)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-98217",
+  "name": "Invalid Email Test",
+  "email": "not-an-email",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456780"
+}
+
+### Final challenge: invalid year (expected 400)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-98218",
+  "name": "Invalid Year Test",
+  "email": "challenge.invalid-year@example.com",
+  "course": "BSIT",
+  "year": 6,
+  "section": "A",
+  "contactNumber": "09123456780"
+}
+
+### Final challenge: invalid contact number (expected 400)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-98219",
+  "name": "Invalid Contact Test",
+  "email": "challenge.invalid-contact@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "12345678901"
 }
 
 ### Invalid ID format
