@@ -1,9 +1,29 @@
 @baseUrl = http://localhost:3443
 @studentId = 6b14e5aa1b089270f0e03630
 
+### Worksheet 6: Generate a demo JWT first
+# @name generateToken
+POST {{baseUrl}}/auth/demo-token
+Content-Type: application/json
+
+###
+@token = {{generateToken.response.body.$.token}}
+
+### Worksheet 6: Access students without a token (expected 401)
+GET {{baseUrl}}/students
+
+### Worksheet 6: Access students with an invalid token (expected 401)
+GET {{baseUrl}}/students
+Authorization: Bearer this-is-an-invalid-token
+
+### Worksheet 6: Access students with a valid token (expected 200)
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
 ### 1 Create a student (use an unused student ID and email)
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "2026-98214",
@@ -17,16 +37,19 @@ Content-Type: application/json
 
 ### 2 Read all students
 GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
 
 ### Display students with EJS
 GET {{baseUrl}}/students/view
 
 ### 3 Read one student (set @studentId to the _id returned above)
 GET {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
 
 ### 4 Update the student
 PUT {{baseUrl}}/students/{{studentId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "2026-98214",
@@ -41,6 +64,7 @@ Content-Type: application/json
 ### Invalid request body
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "invalid",
@@ -55,6 +79,7 @@ Content-Type: application/json
 ### Final challenge: missing studentId (expected 400)
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "Missing Student ID Test",
@@ -69,9 +94,10 @@ Content-Type: application/json
 ### Run the Create request above first; this reuses its studentId with a different email.
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "studentId": "2026-98216",
+  "studentId": "2026-98214",
   "name": "Duplicate Student ID Test",
   "email": "challenge.duplicate-id@example.com",
   "course": "BSIT",
@@ -83,6 +109,7 @@ Content-Type: application/json
 ### Final challenge: invalid email (expected 400)
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "2026-98217",
@@ -97,6 +124,7 @@ Content-Type: application/json
 ### Final challenge: invalid year (expected 400)
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "2026-98218",
@@ -111,6 +139,7 @@ Content-Type: application/json
 ### Final challenge: invalid contact number (expected 400)
 POST {{baseUrl}}/students
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "studentId": "2026-98219",
@@ -124,12 +153,25 @@ Content-Type: application/json
 
 ### Invalid ID format
 GET {{baseUrl}}/students/not-a-valid-id
+Authorization: Bearer {{token}}
 
 ### Delete the created record
 DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
 
 ### Confirm the record no longer exists
 GET {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
 
 ### Delete the same ID again
 DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Worksheet 6: Rate-limit test
+# Temporarily set the limiter in server.js to windowMs: 60000 and limit: 5,
+# restart the server, then send GET /students with Authorization: Bearer {{token}}
+# repeatedly until it returns 429. Restore 15 minutes and 100 requests afterward.
+
+### Worksheet 6: Helmet header test
+# Send GET /students with Authorization: Bearer {{token}} and inspect response headers
+# for X-Content-Type-Options, X-Frame-Options, and (where applicable) Strict-Transport-Security.
